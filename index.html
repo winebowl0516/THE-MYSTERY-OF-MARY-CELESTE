@@ -1,168 +1,74 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#30251e">
-  <meta name="description" content="THE MARY CELESTE CASE FILE — 一起檢視 1872 年瑪麗・賽勒斯特號的線索、航行紀錄與未解假說。">
-  <title>THE MARY CELESTE CASE FILE — CASE 1872</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="assets/manifest.js"></script>
-  <script defer src="app.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#investigation-board">跳至調查板</a>
-  <main class="case-file">
-    <header class="masthead">
-      <div class="case-stamp" aria-label="案件編號 1872"><span>CASE</span><strong>1872</strong></div>
-      <div class="masthead-title">
-        <p class="kicker">THE MARY CELESTE CASE FILE</p>
-        <h1>幽靈船之謎</h1>
-        <p class="english-subtitle">THE MYSTERY OF MARY CELESTE</p>
-      </div>
-    </header>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#34291f">
+    <meta name="description" content="以原始資訊圖表為基礎，逐步探索幽靈船之謎。">
+    <title>幽靈船之謎｜THE MYSTERY OF MARY CELESTE</title>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="app.js?v=13" defer></script>
+  </head>
+  <body>
+    <main class="experience">
+      <section class="chart" id="chart" aria-label="幽靈船之謎原始資訊圖表" tabindex="-1" inert>
+        <div class="chart__viewport">
+          <div class="chart__artwork" id="artwork">
+            <img
+              class="chart__image"
+              id="infographic"
+              src="site-assets/infographic-page-1.png"
+              alt="完整的幽靈船之謎資訊圖表：中央為帆船，左側是紐約至亞速群島附近的航程地圖，周圍排列航程紀錄、四項 Evidence、三項 Historical Hypothesis 和原始結論。"
+              draggable="false"
+            >
+            <img class="focus-image" id="focusImage" alt="" aria-hidden="true" hidden>
+            <div class="hotspots" id="hotspots" aria-label="依序探索線索"></div>
+            <p class="chart__fallback" id="imageFallback" role="status" hidden>
+              資訊圖表目前無法載入。請重新整理頁面再試一次。
+            </p>
+          </div>
+        </div>
+      </section>
 
-    <section class="board-wrap" id="investigation-board" aria-label="Mary Celeste 案件調查板">
-      <svg class="thread-map" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M360 90 C460 138 495 226 590 340" />
-        <path d="M1090 92 C950 112 815 204 655 335" />
-        <path d="M825 315 C765 322 716 330 656 365" />
-        <path d="M1090 330 C940 352 818 364 654 380" />
-        <path d="M360 535 C455 500 516 452 590 410" />
-        <path d="M825 535 C750 500 704 452 640 410" />
-        <path d="M1090 555 C925 520 806 450 650 405" />
-        <path class="thread-dashed" d="M115 730 C245 640 360 520 525 410" />
-      </svg>
-
-      <button class="map-board" data-open="field-note" aria-haspopup="dialog" aria-label="開啟北大西洋航線紀錄">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="map-board-inner">
-          <span class="map-board-heading">NORTH ATLANTIC OCEAN</span>
-          <span class="map-image-wrap"><span class="map-placeholder" data-image="routeMap"><strong>北大西洋海圖</strong></span>
-            <svg class="map-route" viewBox="0 0 300 500" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M16 286 C75 287 127 311 205 346" />
-              <circle cx="16" cy="286" r="5" /><circle cx="205" cy="346" r="5" />
-              <text x="12" y="277">紐約</text><text x="123" y="372">亞速群島附近</text>
-            </svg>
-          </span>
+      <button class="opening" id="opening" type="button" aria-label="點擊任意位置以繼續">
+        <span class="opening__content">
+          <span class="opening__case">CASE <span>1872</span></span>
+          <span class="opening__title">幽靈船之謎</span>
+          <span class="opening__subtitle">THE MYSTERY OF MARY CELESTE</span>
+          <span class="opening__rule" aria-hidden="true"><span></span></span>
+          <span class="opening__prompt">點擊任意位置以繼續</span>
         </span>
-        <span class="map-board-caption">ROUTE SKETCH · NOT TO SCALE</span>
       </button>
 
-      <button class="case-card evidence card-e01" data-open="evidence-01" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">EVIDENCE 01</span>
-        <span class="card-title">船上沒有船員</span>
-        <span class="card-copy">船長、船員與船長一家<br>全都不在船上</span>
-        <img class="card-symbol" data-symbol="crewSymbol" alt="" aria-hidden="true">
-        <span class="card-action">OPEN FILE <span aria-hidden="true">↗</span></span>
-      </button>
+      <dialog class="detail" id="detailDialog" aria-labelledby="detailTitle">
+        <div class="detail__frame">
+          <button class="detail__close" id="detailClose" type="button" aria-label="關閉介紹">×</button>
+          <h2 class="visually-hidden" id="detailTitle"></h2>
+          <div class="detail__text" id="detailText" hidden>
+            <p class="detail__eyebrow" id="detailEyebrow"></p>
+            <p class="detail__copy" id="detailTextContent"></p>
+            <div class="detail__references">
+              <p class="detail__references-label">參考來源</p>
+              <ul class="detail__sources" id="detailSources"></ul>
+            </div>
+          </div>
+        </div>
+      </dialog>
 
-      <button class="case-card hypothesis-card hypothesis-01" data-open="hypothesis-01" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">HISTORICAL HYPOTHESIS 01</span>
-        <span class="card-title">天氣與海象</span>
-        <span class="card-copy">惡劣海況是否迫使船員離船？</span>
-        <img class="card-symbol" data-symbol="weatherSymbol" alt="" aria-hidden="true">
-        <span class="card-action">OPEN HYPOTHESIS ↗</span>
-      </button>
+      <section class="ending" id="ending" aria-labelledby="endingTitle" tabindex="-1" hidden>
+        <div class="ending__content">
+          <p class="ending__eyebrow">CASE FILE · MARY CELESTE</p>
+          <h1 class="ending__title" id="endingTitle">調查已完成</h1>
+          <div class="ending__verdict">
+            <p class="ending__quote">「真相，至今仍未揭曉」</p>
+            <p class="ending__status">CASE STATUS: UNSOLVED</p>
+          </div>
+        </div>
+      </section>
 
-      <button class="case-card evidence card-e02" data-open="evidence-02" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">EVIDENCE 02</span>
-        <span class="card-title">船隻仍然漂浮</span>
-        <span class="card-copy">船沒有沉沒，發現時<br>仍在海上漂流</span>
-        <img class="card-symbol" data-symbol="sailingShipSymbol" alt="" aria-hidden="true">
-        <span class="card-action">OPEN FILE <span aria-hidden="true">↗</span></span>
-      </button>
-
-      <button class="case-card hypothesis-card hypothesis-02" data-open="hypothesis-02" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">HISTORICAL HYPOTHESIS 02</span>
-        <span class="card-title">船艙酒精蒸氣</span>
-        <span class="card-copy">酒精蒸氣是否引發擔憂，令船員暫時棄船？</span>
-        <span class="card-action">OPEN HYPOTHESIS ↗</span>
-      </button>
-
-      <button class="case-card evidence card-e03" data-open="evidence-03" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">EVIDENCE 03</span>
-        <span class="card-title">救生艇消失</span>
-        <span class="card-copy">船上的救生艇不在船上，<br>乘船者可能已離開母船</span>
-        <img class="card-symbol" data-symbol="lifebuoySymbol" alt="" aria-hidden="true">
-        <span class="card-action">OPEN FILE <span aria-hidden="true">↗</span></span>
-      </button>
-
-      <button class="case-card hypothesis-card hypothesis-03" data-open="hypothesis-03" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">HISTORICAL HYPOTHESIS 03</span>
-        <span class="card-title">其他突發意外</span>
-        <span class="card-copy">是否有已無法從現存線索還原的事件？</span>
-        <span class="hypothesis-question" aria-hidden="true">?</span>
-        <span class="card-action">OPEN HYPOTHESIS ↗</span>
-      </button>
-
-      <button class="ship-file" data-open="ship-image" aria-haspopup="dialog" aria-label="開啟 Mary Celeste 船隻圖片素材說明">
-        <span class="ship-frame">
-          <span class="ship-placeholder" data-image="vessel">
-            <span class="placeholder-mark" aria-hidden="true">IMAGE<br>NEEDED</span>
-            <strong>Mary Celeste 船隻圖像</strong>
-            <small>請提供可用於網站的圖片與授權資訊</small>
-          </span>
-        </span>
-        <span class="ship-caption"><b>MARY CELESTE</b><span>BRIGANTINE · ATLANTIC OCEAN · 1872</span></span>
-      </button>
-
-      <button class="case-card evidence card-e04" data-open="evidence-04" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">EVIDENCE 04</span>
-        <span class="card-title">物資仍有留存</span>
-        <span class="card-copy">發現時，船上仍有部分<br>物資與貨物</span>
-        <img class="card-symbol" data-symbol="cargoSymbol" alt="" aria-hidden="true">
-        <span class="card-action">OPEN FILE <span aria-hidden="true">↗</span></span>
-      </button>
-
-      <button class="case-card memo field-note" data-open="field-note" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">FIELD NOTE</span>
-        <span class="card-title">航程紀錄</span>
-        <span class="memo-line">1872/11/07　自紐約出航</span>
-        <span class="memo-line">1872/12/04　Dei Gratia 發現空船</span>
-        <span class="memo-bottom">乘船者共 10 人 <span class="card-action">OPEN LOG ↗</span></span>
-        <img class="card-symbol note-symbol" data-symbol="documentSymbol" alt="" aria-hidden="true">
-      </button>
-
-      <button class="case-card memo conclusion" data-open="conclusion" aria-haspopup="dialog">
-        <img class="pin" data-pin alt="" aria-hidden="true">
-        <span class="card-code">CASE CONCLUSION</span>
-        <span class="conclusion-quote">「真相，至今仍未揭曉」</span>
-        <span class="conclusion-status">CASE STATUS: <b>UNSOLVED</b></span>
-        <span class="card-action">READ CONCLUSION ↗</span>
-      </button>
-
-    </section>
-
-    <footer class="page-footer">
-      <span class="footer-stamp"><b>ARCHIVE INDEX</b>　資料與圖片來源尚待核對</span>
-      <button class="text-button" data-open="sources" aria-haspopup="dialog">開啟來源與授權紀錄 ↗</button>
-      <span class="footer-title">THE MARY CELESTE CASE FILE</span>
-    </footer>
-  </main>
-
-  <div class="dialog-backdrop" id="file-backdrop" hidden>
-    <section class="file-dialog" id="file-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
-      <header class="dialog-header">
-        <div><span class="dialog-kicker">CASE 1872 · EVIDENCE ARCHIVE</span><h2 id="dialog-title"></h2></div>
-        <button class="close-button" id="close-dialog" aria-label="關閉檔案">×</button>
-      </header>
-      <div class="dialog-content" id="dialog-content"></div>
-      <footer class="dialog-footer">
-        <span class="file-ref">MARY CELESTE / ATLANTIC / 1872</span>
-        <button class="return-button" id="return-board">← 返回調查板</button>
-      </footer>
-    </section>
-  </div>
-
-  <noscript><p class="noscript-note">本調查檔案需要啟用 JavaScript，才能開啟線索卡片。</p></noscript>
-</body>
+      <noscript>
+        <p class="noscript-message">請啟用 JavaScript 以進入資訊圖表。</p>
+      </noscript>
+    </main>
+  </body>
 </html>
